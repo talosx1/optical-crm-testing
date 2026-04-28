@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>רשימת בדיקות — Optica CRM לפני פריסה (#28)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --staff: #166534;
+      --staff-bg: #f0fdf4;
+      --tech: #1e40af;
+      --tech-bg: #eff6ff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      font-family: "Rubik", system-ui, sans-serif;
+      color: var(--text);
+      margin: 0;
+      padding: 0 1rem 3rem;
+      line-height: 1.55;
+      max-width: 52rem;
+      margin-inline: auto;
+    }
+    h1 { font-size: 1.5rem; margin: 1.25rem 0 0.5rem; }
+    .intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .progress-wrap { flex: 1; min-width: 12rem; }
+    progress { width: 100%; height: 10px; accent-color: #2563eb; }
+    .progress-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.375rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    button:hover { background: #f9fafb; }
+    button.danger { border-color: #fca5a5; color: #b91c1c; }
+
+    section {
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    section h2 {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      font-size: 1.1rem;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-meta { padding: 0 1rem 0.5rem; font-size: 0.8rem; color: var(--muted); background: #f9fafb; }
+    .glossary {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      background: #fffbeb;
+      border-bottom: 1px dashed #fcd34d;
+      font-size: 0.9rem;
+    }
+    .glossary strong { display: block; margin-bottom: 0.35rem; }
+    .checks { padding: 0.5rem 0; }
+    label.check {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      padding: 0.35rem 1rem;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+    label.check:hover { background: #fafafa; }
+    label.check input { margin-top: 0.2rem; flex-shrink: 0; width: 1.1rem; height: 1.1rem; }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      flex-shrink: 0;
+      margin-inline-start: 0.35rem;
+    }
+    .tag.staff { background: var(--staff-bg); color: var(--staff); border: 1px solid #bbf7d0; }
+    .tag.tech { background: var(--tech-bg); color: var(--tech); border: 1px solid #93c5fd; }
+    .note {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+
+    @media print {
+      .toolbar { display: none !important; }
+      body { max-width: none; padding: 0.5cm; }
+      section { break-inside: avoid; page-break-inside: avoid; }
+      button { display: none; }
+      input[type="checkbox"] { accent-color: #000; appearance: none; width: 0.85rem; height: 0.85rem; border: 1px solid #333; vertical-align: middle; }
+      input[type="checkbox"]:checked::before { content: "✓"; font-size: 0.65rem; line-height: 0.85rem; display: block; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <h1>רשימת בדיקות לפני פריסה — Optica CRM</h1>
+  <p class="intro">
+    מסמך ידני לבדיקת כל המערכת מול Supabase אמיתי (לא נתוני דמה). סמנו וי לכל בדיקה שעברה בהצלחה.
+    <strong>צוות</strong> — עבודה יומית; <strong>טכני</strong> — בדיקות מנהל ומושגים מורכבים.
+    ההתקדמות נשמרת באותו דפדפן. מספר בדיקות הפריטים מתעדכן אוטומטית.
+  </p>
+
+  <div class="toolbar">
+    <div class="progress-wrap">
+      <progress id="prog" value="0"></progress>
+      <div class="progress-label" id="progLabel">0 / …</div>
+    </div>
+    <button type="button" id="btnReset">מחק סימון (איפוס כל ההתקדמות)</button>
+    <button type="button" onclick="window.print()">הדפס / PDF</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="s1">
+    <h2>1. התחברות וחשבונות</h2>
+    <div class="section-meta">כל הבדיקות מול פרויקט Supabase פרודקשן-סולרי • [טכני]</div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s1-01" /><span><span class="tag tech">טכני</span> הצלחתי להתחבר עם משתמש אשדוד (מייל/סיסמה).</span></label>
+      <label class="check"><input type="checkbox" data-id="s1-02" /><span><span class="tag tech">טכני</span> הצלחתי להתחבר עם משתמש בת ים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s1-03" /><span><span class="tag tech">טכני</span> הצלחתי להתחבר עם מנהל.</span></label>
+      <label class="check"><input type="checkbox" data-id="s1-04" /><span><span class="tag tech">טכני</span> בסרגל הצד מופיעים שם משתמש וסניף התואם.</span></label>
+      <label class="check"><input type="checkbox" data-id="s1-05" /><span><span class="tag tech">טכני</span> מעבר בין אשדוד לבת ים (מתפריט החשבונות) — ללא סיסמת מנהל.</span></label>
+      <label class="check"><input type="checkbox" data-id="s1-06" /><span><span class="tag tech">טכני</span> מעבר ממשתמש רגיל למנהל — נדרשת סיסמת מנהל והמעבר מצליח.</span></label>
+      <label class="check"><input type="checkbox" data-id="s1-07" /><span><span class="tag tech">טכני</span> מנהל רואה &quot;כל הסניפים&quot; בפילטרים; משתמש רגיל סניף נעול לברירת המחדל שלו.</span></label>
+      <label class="check"><input type="checkbox" data-id="s1-08" /><span><span class="tag tech">טכני</span> התנתקות מחזירה ל-/login והנתונים לא נראים בסרגל לאחר התנתקות.</span></label>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2. לוח בקרה (דף הבית)</h2>
+    <div class="section-meta"><span class="tag staff">צוות</span> · <span class="tag tech">טכני</span></div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s2-01" /><span><span class="tag staff">צוות</span> ארבע הכרטיסיות (הזמנות היום, הכנסה חודשית, בהמתנה, מלאי נמוך) נטענות ללא שגיאה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s2-02" /><span><span class="tag tech">טכני</span> החלפת פילטר סניף (מנהל בלבד) מעדכנת את הספרות בכרטיסיות.</span></label>
+      <label class="check"><input type="checkbox" data-id="s2-03" /><span><span class="tag staff">צוות</span> טבלת &quot;הזמנות אחרונות&quot; מציגה הזמנות.</span></label>
+      <label class="check"><input type="checkbox" data-id="s2-04" /><span><span class="tag staff">צוות</span> לחיצה על שורה בהזמנות האחרונות פותחת את פרטי ההזמנה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s2-05" /><span><span class="tag tech">טכני</span> רענון הדף — לא מופיעה הודעת שגיאה אדומה.</span></label>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. לקוחות</h2>
+    <div class="section-meta"><span class="tag staff">צוות</span> · רשימת לקוחות כוללת כפתור &quot;טען עוד לקוחות&quot; (לא גלילה אינסופית אוטומטית)</div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s3-01" /><span><span class="tag staff">צוות</span> חיפוש לפי שם / טלפון / ת.ז. מוצא תוצאות תוך שניות.</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-02" /><span><span class="tag staff">צוות</span> לחיצה על לקוח — נפתחת כרטיסיית פרופיל.</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-03" /><span><span class="tag staff">צוות</span> &quot;לקוח חדש&quot; — מילוי ושמירה — לקוח מופיע ברשימה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-04" /><span><span class="tag staff">צוות</span> ניסיון ליצור כפילות קרוב (שם+טלפון דומה) — מתקבלת אזהרה ויש אפשרות &quot;שמור בכל זאת&quot;.</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-05" /><span><span class="tag staff">צוות</span> כרטיסיית פרטים אישיים — עריכה ושמירה נשמרת אחרי רענון.</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-06" /><span><span class="tag staff">צוות</span> כרטיסיית היסטוריית הזמנות — רשימת הזמנות מתאימה ללקוח.</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-07" /><span><span class="tag staff">צוות</span> כרטיסיית זיכויי חנות — מתקבל סיכום ויתרה (אם יש נתונים).</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-08" /><span><span class="tag staff">צוות</span> כרטיסיית יתרה וחובות — כרטיסי KPI והזמנות פתוחות מוצגות.</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-09" /><span><span class="tag tech">טכני</span> ייצוא CSV מהרשימה — הקובץ נפתח באקסל בעברית תקין (BOM).</span></label>
+      <label class="check"><input type="checkbox" data-id="s3-10" /><span><span class="tag staff">צוות</span> כפתור &quot;הזמנה חדשה&quot; מהפרופיל פותח טופס הזמנה עם הלקוח הנבחר.</span></label>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>4. מרשמים (משקפיים ועדשות מגע)</h2>
+    <div class="glossary">
+      <strong>מילון מהיר למרשמשקפיים</strong>
+      SPH — כוח עדשה (מינוס רגיל = קוצר ראיה, פלוס = רחק ראיה). CYL — אסטיגמטיזם (צילינדר).
+      ציר — בין 0 ל־180. ADD — תוספת לקריאה. PD — מרחק בין האישונים (מ&quot;מ). VA — חדות ראיה. פריזמה — תיקון סטיה.
+      קרטומטריה (K1, K2) — למדידת קעירות הקרנית לעדשות מגע.
+    </div>
+    <div class="note">במרשמי משקפיים בפרופיל: שני טאבים — &quot;מרשם נוכחי&quot; ו&quot;היסטוריה&quot;. עדשות מגע — בלוק נפרד &quot;עדשות מגע&quot; בפרופיל, לא בתוך אותם טאבים.</div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s4-01" /><span><span class="tag staff">צוות</span> יצירת מרשם ריחוק עם SPH/CYL/ציר בעיניים — נשמר ומופיע בכרטיס.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-02" /><span><span class="tag staff">צוות</span> ארבע עמודות ADD (קריאה/ביפ/מולטי/ביניים) נשמרות לפי סוג המרשם הנבחר.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-03" /><span><span class="tag staff">צוות</span> פריזמה — שני שדות לעין + כיוון BI/BO/BU/BD — מוצגים אחרי שמירה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-04" /><span><span class="tag staff">צוות</span> VA — פתיחת הסעיף והזנת שדות — נשמר ומוצג בכרטיס.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-05" /><span><span class="tag staff">צוות</span> עריכת מרשם קיים — השדות נטענים בטופס (כולל VA אם היה נתון).</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-06" /><span><span class="tag staff">צוות</span> כפתור &quot;חשב מרשמי קריאה&quot; (כשיש ADD) — נוצרים מרשמים נגזרים עם תג &quot;חושב ממרשם רחוק&quot;.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-07" /><span><span class="tag tech">טכני</span> הכפתור משתמש ב־COALESCE(Add, Add_multifocal) למרשם קריאה — לא Add_bifocal בלבד.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-08" /><span><span class="tag staff">צוות</span> הפעלה ממרשם ישן מההיסטוריה — המרשם הפעיל הקודם לסוג זה מתבטל.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-09" /><span><span class="tag staff">צוות</span> טאב עדשות מגע — יצירת מרשם עם קרטומטריה (K1/K2/ציר) וחישוב ממוצע מתעדכן.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-10" /><span><span class="tag staff">צוות</span> תדירות החלפה, BC, DIA, מותג/מוצר לעין — נשמרים ומוצגים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s4-11" /><span><span class="tag tech">טכני</span> הדפסת מרשם מומשקת מהפרופיל (חלון הדפסה נפתח).</span></label>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>5. הזמנה חדשה — משקפיים (ערכות)</h2>
+    <div class="glossary">
+      <strong>מודלי תמחור לעדשות אופטיות</strong>
+      <strong>טווחי מרשם (Zones)</strong> — מחיר לפי טווח SPH/CYL (עדשות מדף). <strong>מחיר ישיר</strong> — מטריצת אינדקס×ציפוי.
+      <strong>מטריצת מלאי (Stock matrix)</strong> — מחיר לפי SPH×CYL וקוטר — בדרך כלל דורש קוטר מהמרשם; אם לא מוזן לממשק, התמחור עלול להישאר לא תקין (בדיקה טכנית).
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s5-01" /><span><span class="tag staff">צוות</span> טופס ההזמנה נפתח; שלושה טאבים: משקפיים / עדשות מגע / תיקונים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-02" /><span><span class="tag staff">צוות</span> הזמנה רק עם מסגרת (בלי עדשות) — נשמרת בהצלחה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-03" /><span><span class="tag staff">צוות</span> בוחר מסגרת מהמלאי — מוצג בסימון במלאי / אין במלאי; אם אפס יחידות — כפתור בדיקה בסניפים אחרים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-04" /><span><span class="tag staff">צוות</span> &quot;לקוח מביא מסגרת&quot; מסתיר את בוחר המסגרת.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-05" /><span><span class="tag staff">צוות</span> עדשת טווחי מרשם — מופיעה אזהרה כשנבחר ללא מרשם מתאים; מחיר מחושב כשמרשם מחובר.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-06" /><span><span class="tag staff">צוות</span> עדשת מחיר ישיר — בחירת אינדקס וציפוי — המחיר מוצג בסיכום.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-07" /><span><span class="tag staff">צוות</span> העין הימנית מסונכרנת לשמאלית (ברירת מחדל); שחרור סנכרון מאפשר בחירה עצמאית לכל עין.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-08" /><span><span class="tag staff">צוות</span> אזהרת התאמת מרשם (מרשם לא מתאים לטווח המוצר) — ואימות בשמירה אם מתעלים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-09" /><span><span class="tag tech">טכני</span> ציפויי cyl_tier לא מוצגים כבחירה רגילה בטופס העדשה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-10" /><span><span class="tag tech">טכני</span> עדשה במודל stock_matrix עם קוטר מהמרשם — בודקים אם מתקבל מחיר תקין או התראת שגיאה מוסברת (חריג ידוע).</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-11" /><span><span class="tag staff">צוות</span> שתי ערכות משקפיים באותה הזמנה — לכל ערכה מרשם נפרד.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-12" /><span><span class="tag staff">צוות</span> קטע &quot;עדשות מומלצות&quot; — הוספה מהירה יוצרת זוג עם מחיר.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-13" /><span><span class="tag staff">צוות</span> סיכום מחיר — שורות לפי מסגרת/עין ימין/שמאל לפני סכום ביניים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s5-14" /><span><span class="tag staff">צוות</span> בחירת מרשם משקפיים אוטומטית בטעינה; שינוי ידני נשמר בשמירה.</span></label>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>6. הזמנה חדשה — עדשות מגע</h2>
+    <div class="glossary">
+      <strong>בחירה מדורגת</strong> מותג → סוג/קו מוצר → תדירות → צבע → חבילה.
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s6-01" /><span><span class="tag staff">צוות</span> טאב עדשות מגע — בחירה מדורגת עד לאריזה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s6-02" /><span><span class="tag staff">צוות</span> כשרמה אחת בלבד — בחירה אוטומטית.</span></label>
+      <label class="check"><input type="checkbox" data-id="s6-03" /><span><span class="tag staff">צוות</span> בוחר מרשם עדשות מגע (נפרד ממרשם משקפיים) כשיש פריטי CL.</span></label>
+      <label class="check"><input type="checkbox" data-id="s6-04" /><span><span class="tag staff">צוות</span> מספר פריטי CL באותה הזמנה — סיכום מראה את כולם.</span></label>
+      <label class="check"><input type="checkbox" data-id="s6-05" /><span><span class="tag tech">טכני</span> בהזמה שיש בה רק CL — בסיכום ההזמנה/הפקה מוצג מרשם מגע (לא משקפיים).</span></label>
+      <label class="check"><input type="checkbox" data-id="s6-06" /><span><span class="tag staff">צוות</span> בהזמה מעורבת — גם משקפיים וגם CL — שני סוגי מרשמים זמינים כנדרש.</span></label>
+      <label class="check"><input type="checkbox" data-id="s6-07" /><span><span class="tag staff">צוות</span> בהזמה יש משקפיים + CL ואין פריט משקפיים — אין סלקטור מרשם משקפיים מיותר בטאב CL.</span></label>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>7. תיקונים וחלפים</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s7-01" /><span><span class="tag staff">צוות</span> הוספת סוג תיקון + עין + דגל מעבדה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s7-02" /><span><span class="tag staff">צוות</span> קישור להזמנה קיימת — חיפוש לפי מספר הזמנה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s7-03" /><span><span class="tag staff">צוות</span> אחרי בחירת הזמנה — רשימת מסגרות מההזמנה מופיעה לבחירה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s7-04" /><span><span class="tag staff">צוות</span> הוספת חלק חילוף (ספק, כמות, מחיר).</span></label>
+      <label class="check"><input type="checkbox" data-id="s7-05" /><span><span class="tag staff">צוות</span> תיקון במחיר 0 מוצג כ&quot;חינם&quot;.</span></label>
+      <label class="check"><input type="checkbox" data-id="s7-06" /><span><span class="tag tech">טכני</span> אין בשורת הנחה לתיקונים בממשק (הנחת תיקון = 0) — מתועד.</span></label>
+    </div>
+  </section>
+
+  <section id="s8">
+    <h2>8. תשלומים וזיכויים</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s8-01" /><span><span class="tag staff">צוות</span> תשלום ראשוני בהזמנה חדשה — סוג תשלום + סכום — ההזמה נשמרת.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-02" /><span><span class="tag staff">צוות</span> אשראי — שדות תשלומים (עד למקסימום מההגדרות).</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-03" /><span><span class="tag staff">צוות</span> המחאה — שדות פרטי צ׳ק.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-04" /><span><span class="tag staff">צוות</span> מתוך סיכום הזמנה — &quot;הוסף תשלום&quot; עובר לטאב תשלומים ופותח טופס.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-05" /><span><span class="tag staff">צוות</span> יתרה לגבייה מתעדכנת לאחר תשלום.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-06" /><span><span class="tag staff">צוות</span> החזר / הנפקת זיכוי חנות — הזיכוי מופיע בפרופיל הלקוח.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-07" /><span><span class="tag staff">צוות</span> מימוש זיכוי בהזמה חדשה — אותו לקוח מתוך הרשימה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-08" /><span><span class="tag tech">טכני</span> מימוש זיכוי על לקוח אחר לפי מספר הזמנת מקור.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-09" /><span><span class="tag staff">צוות</span> מחיקת תשלום בשורה — היתרה מתעדכנת.</span></label>
+      <label class="check"><input type="checkbox" data-id="s8-10" /><span><span class="tag staff">צוות</span> מספר אסמך / הפניה נשמר בפריט תשלום.</span></label>
+    </div>
+  </section>
+
+  <section id="s9">
+    <h2>9. רשימת הזמנות ומחזור חיים</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s9-01" /><span><span class="tag staff">צוות</span> שני טאבים — פעילות / סגורות — מתנהגים כמצופה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-02" /><span><span class="tag staff">צוות</span> סינון לפי סטטוס (בטאב פעילות).</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-03" /><span><span class="tag staff">צוות</span> סימון כמה שורות — שינוי סטטוס המוני עם הודעת הצלחה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-04" /><span><span class="tag staff">צוות</span> המרת סטטוס משורת ההזמה (כפתורי סטטוס).</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-05" /><span><span class="tag staff">צוות</span> רענון פיד פעילות אחרי שינוי סטטוס מהערה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-06" /><span><span class="tag staff">צוות</span> סיכום הזמה — פרטים + טאב תשלומים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-07" /><span><span class="tag staff">צוות</span> הסרת מסגרת — אישור — מלאי מתעדכן.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-08" /><span><span class="tag staff">צוות</span> החלפת מסגרת — מסגרת חדשה מנכה/מוסיפה מלאי נכון.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-09" /><span><span class="tag staff">צוות</span> החלפת עדשה — מוצר מתעדכן והמחיר משתנה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-10" /><span><span class="tag tech">טכני</span> דף מלא `/orders/[id]` — כפתור חזרה ותצוגה תקינה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-11" /><span><span class="tag tech">טכני</span> ייצוא CSV מהרשימה — מתאים לפילטרים הנוכחיים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s9-12" /><span><span class="tag staff">צוות</span> הנחה כוללת על הזמה — מתעדכנת בשורת הסה&quot;כ.</span></label>
+    </div>
+  </section>
+
+  <section id="s10">
+    <h2>10. הדפסות</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s10-01" /><span><span class="tag staff">צוות</span> הדפסת הזמה עם ערכת משקפיים אחת — נכנס לתוך רוחב A4.</span></label>
+      <label class="check"><input type="checkbox" data-id="s10-02" /><span><span class="tag staff">צוות</span> הזמה עם מספר ערכות ותיקונים — בסיס ההדפסה קריא ומקבץ נכון.</span></label>
+      <label class="check"><input type="checkbox" data-id="s10-03" /><span><span class="tag staff">צוות</span> מרשם עם פריזמה — טבלת Rx מוצגת LTR ונכונה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s10-04" /><span><span class="tag staff">צוות</span> הגדרות הדפסה (שם חנות, לוגו, פוטר) מופיעים על גיליון ההזמה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s10-05" /><span><span class="tag staff">צוות</span> פרטי הסניף (כתובת/טלפון מההגדרות) בהדפסה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s10-06" /><span><span class="tag tech">טכני</span> הדפסה מתועדת ההחזר לספק (אם קיים זרימת הדפסה).</span></label>
+      <label class="check"><input type="checkbox" data-id="s10-07" /><span><span class="tag staff">צוות</span> מהדוחות — הדפסה מסתירה כפתורי פקדים ומשאירה כותרת.</span></label>
+    </div>
+  </section>
+
+  <section id="s11">
+    <h2>11. קטלוג מסגרות והעברות</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s11-01" /><span><span class="tag staff">צוות</span> `/frames` — טבלה עם ברקוד, מותג, דגם, כמות, מחיר, סניף.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-02" /><span><span class="tag staff">צוות</span> מסנן מותג/דגם/צבע/מידה + חיפוש טקסט.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-03" /><span><span class="tag staff">צוות</span> מיון לפי כותרת עמודה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-04" /><span><span class="tag staff">צוות</span> עריכה בשורה — שמירה — ערך מתעדכן.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-05" /><span><span class="tag staff">צוות</span> +/- כמות מעדכן מיד בממשק.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-06" /><span><span class="tag staff">צוות</span> יומן מחירים (שעון) — שורות היסטוריה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-07" /><span><span class="tag staff">צוות</span> קליטה מהירה — פריט זהה בסניף מעלה כמות; פריט בסניף אחר נוסף.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-08" /><span><span class="tag staff">צוות</span> קונפליקט מחיר במלאי מהיר — דיאלוג לפני/אחר.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-09" /><span><span class="tag tech">טכני</span> ביטול נעילת מנהל — שדות עלות למשתמש רגיל בלחיצת &quot;הצג שדות עלות&quot; + סיסמה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-10" /><span><span class="tag staff">צוות</span> מחיקת שורת מלאי מהטבלה (אחרי אישור).</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-11" /><span><span class="tag staff">צוות</span> `/inventory` ו-`/frames/transfers` — יצירת העברה, אישור, סימון הגעה/ביטול.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-12" /><span><span class="tag staff">צוות</span> טאב מלאי נמוך בעמוד ההעברות — טבלה מ־RPC.</span></label>
+      <label class="check"><input type="checkbox" data-id="s11-13" /><span><span class="tag staff">צוות</span> `/frames/print` — תור הדפסת ברקודים (יש תג ממתין בסרגל אם רלוונטי).</span></label>
+    </div>
+  </section>
+
+  <section id="s12">
+    <h2>12. עדשות — קטלוג וקונפיגורציה</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s12-01" /><span><span class="tag tech">טכני</span> `/lenses/optical` — חיפוש, מסננים, עריכת מחיר בסיסי, הרחבת שורה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s12-02" /><span><span class="tag tech">טכני</span> `/lenses/optical/config` — שלוש טאבים (מוצר/הגדרות/תמחור); מעבר בין מודלי תמחור עם אזהרה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s12-03" /><span><span class="tag tech">טכני</span> `/lenses/optical/analytics` — נטען (מנהל בלבד אם רלוונטי).</span></label>
+      <label class="check"><input type="checkbox" data-id="s12-04" /><span><span class="tag staff">צוות</span> `/lenses/contact` — עדשות/תמיסות מסוננות; עריכה והוספה בסיסיים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s12-05" /><span><span class="tag tech">טכני</span> `/lenses/contact/packages` — טבלת חבילות (מנהל).</span></label>
+      <label class="check"><input type="checkbox" data-id="s12-06" /><span><span class="tag tech">טכני</span> ניתוח נתוני מגע (אם מופיע בכותרת) — לא שגיאה קשה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s12-07" /><span><span class="tag staff">צוות</span> דף `/lenses` מפנה לאופטי בלי תקלה.</span></label>
+    </div>
+  </section>
+
+  <section id="s13">
+    <h2>13. דוחות</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s13-01" /><span><span class="tag tech">טכני</span> טאב מסגרות — מסננים, סיכום, פירוט, CSV, הדפסה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-02" /><span><span class="tag tech">טכני</span> טאב עדשות — מתג קטגוריה, מסננים מדורגים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-03" /><span><span class="tag tech">טכני</span> טאב מכירות — גרף יומי + פירוט אמצעי תשלום.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-04" /><span><span class="tag tech">טכני</span> מלאי נמוך — טבלה + CSV.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-05" /><span><span class="tag tech">טכני</span> סניפים (מנהל) — השוואה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-06" /><span><span class="tag tech">טכני</span> ספקים — סיכום/פירוט + CSV.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-07" /><span><span class="tag tech">טכני</span> חובות לקוחות — מסננים + גילים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-08" /><span><span class="tag tech">טכני</span> החזרות — לפי ספק / מותג / סוג + KPI + CSV.</span></label>
+      <label class="check"><input type="checkbox" data-id="s13-09" /><span><span class="tag tech">טכני</span> ימי ברירת הדוחות מתוך ההגדרות הכלליות משפיעים על טעינה ראשונית.</span></label>
+    </div>
+  </section>
+
+  <section id="s14">
+    <h2>14. החזרות לספק</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s14-01" /><span><span class="tag staff">צוות</span> רשימה — סינון סטטוס וחיפוש ספק.</span></label>
+      <label class="check"><input type="checkbox" data-id="s14-02" /><span><span class="tag staff">צוות</span> יצירת תעודה — מסגרות מהמלאי + חלפים ידנית.</span></label>
+      <label class="check"><input type="checkbox" data-id="s14-03" /><span><span class="tag staff">צוות</span> מעבר טיוטה → נשלח — מתעודכן מעקב זיכוי לשורות.</span></label>
+      <label class="check"><input type="checkbox" data-id="s14-04" /><span><span class="tag staff">צוות</span> סימון זיכוי לשורות — סגירה כשכל השורות טופלו.</span></label>
+      <label class="check"><input type="checkbox" data-id="s14-05" /><span><span class="tag tech">טכני</span> מחיקת טיוטה בלבד — מלאי משוחזר.</span></label>
+      <label class="check"><input type="checkbox" data-id="s14-06" /><span><span class="tag staff">צוות</span> ייצוא CSV מהרשימה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s14-07" /><span><span class="tag staff">צוות</span> תצוגת פרטי תעודה `/returns/[id]`.</span></label>
+    </div>
+  </section>
+
+  <section id="s15">
+    <h2>15. ספקים (פיננסי)</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s15-01" /><span><span class="tag tech">טכני</span> רשימת ספקים — KPI, חיפוש, פתיחת כרטיס.</span></label>
+      <label class="check"><input type="checkbox" data-id="s15-02" /><span><span class="tag tech">טכני</span> כרטיס ספק — טאבי חשבוניות / תשלומים / יתרה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s15-03" /><span><span class="tag tech">טכני</span> הוספת חשבונית/תשלום והקצאה לחוב פתוח (אם רלוונטי).</span></label>
+    </div>
+  </section>
+
+  <section id="s16">
+    <h2>16. הגדרות</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s16-01" /><span><span class="tag tech">טכני</span> כללי — סוג תשלום ברירת מחדל + ימי דוח ברירת מחדל — משפיעים על טפסים.</span></label>
+      <label class="check"><input type="checkbox" data-id="s16-02" /><span><span class="tag tech">טכני</span> תמחור — מקסימום תשלומים ומחיר פריזמה לגלובלי.</span></label>
+      <label class="check"><input type="checkbox" data-id="s16-03" /><span><span class="tag staff">צוות</span> הדפסה + סניפים — שינוי ובדיקה בהדפסת הזמה.</span></label>
+      <label class="check"><input type="checkbox" data-id="s16-04" /><span><span class="tag tech">טכני</span> משתמשים (מנהל) — רשימה, החלפת סיסמה לפי משתמש, סטטוס פעיל.</span></label>
+      <label class="check"><input type="checkbox" data-id="s16-05" /><span><span class="tag staff">צוות</span> הגדרות עדשות — קישור לדף הקונפיגורציה (מנהל).</span></label>
+    </div>
+  </section>
+
+  <section id="s17">
+    <h2>17. סיווג ובטיחות (אחרי כל ההרצה)</h2>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-id="s17-01" /><span><span class="tag tech">טכני</span> לא נשארו הזמנות &quot;חצי&quot; מתוך שגיאת תשלום (לבדוק לוג במידת הצורך).</span></label>
+      <label class="check"><input type="checkbox" data-id="s17-02" /><span><span class="tag tech">טכני</span> אין הרשאת גישה לנתוני ספק פיננסיים ממשתמש סניף אם הסרגל הסתיר (בדוק בכתובת ישירה).</span></label>
+      <label class="check"><input type="checkbox" data-id="s17-03" /><span><span class="tag staff">צוות</span> מסך מרשם ייעודי `/prescriptions` — נטען (אם בשימוש).</span></label>
+      <label class="check"><input type="checkbox" data-id="s17-04" /><span><span class="tag tech">טכני</span> הבדיקה בוצעה מול פרויקט Supabase פרודקשן-סולרי (כמו פרודקשן), לא סביבת מחשב מקומי בלי מסד נתונים.</span></label>
+    </div>
+    <div class="note">סך כל פריטי הסימון בדף זה נשמר עם המפתח <code>optical-crm-qa-checklist-v1</code> במאגר המקומי של הדפדפן.</div>
+  </section>
+
+  <script>
+    (function () {
+      var PREFIX = "optical-crm-qa-checklist-v1:";
+      var boxes = document.querySelectorAll('input[type="checkbox"][data-id]');
+      var prog = document.getElementById("prog");
+      var label = document.getElementById("progLabel");
+
+      function total() { return boxes.length; }
+
+      function refresh() {
+        var n = 0;
+        for (var i = 0; i < boxes.length; i++) {
+          if (boxes[i].checked) n++;
+        }
+        prog.max = total();
+        prog.value = n;
+        label.textContent = n + " / " + total();
+      }
+
+      function loadState() {
+        for (var i = 0; i < boxes.length; i++) {
+          var id = boxes[i].getAttribute("data-id");
+          try {
+            if (localStorage.getItem(PREFIX + id) === "1") boxes[i].checked = true;
+          } catch (e) {}
+          boxes[i].addEventListener("change", function (ev) {
+            var cid = ev.target.getAttribute("data-id");
+            try {
+              localStorage.setItem(PREFIX + cid, ev.target.checked ? "1" : "0");
+            } catch (e) {}
+            refresh();
+          });
+        }
+      }
+
+      document.getElementById("btnReset").addEventListener("click", function () {
+        if (!confirm("למחוק את כל סימון הבדיקות בדף זה במכשיר זה?")) return;
+        for (var i = 0; i < boxes.length; i++) {
+          boxes[i].checked = false;
+          try {
+            localStorage.removeItem(PREFIX + boxes[i].getAttribute("data-id"));
+          } catch (e) {}
+        }
+        refresh();
+      });
+
+      loadState();
+      refresh();
+    })();
+  </script>
+</body>
+</html>
